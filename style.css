@@ -1,0 +1,285 @@
+/* Custom Base Styles */
+:root {
+    --primary: #a855f7; /* purple-500 */
+    --secondary: #ec4899; /* pink-500 */
+    --accent: #06b6d4; /* cyan-500 */
+    --dark: #0f172a; /* slate-900 */
+    --darker: #020617; /* slate-950 */
+    --light: #f8fafc; /* slate-50 */
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--darker);
+    color: var(--light);
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--darker);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155; 
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #475569; 
+}
+
+/* Selection */
+::selection {
+    background: var(--secondary);
+    color: white;
+}
+
+/* Glasscard Utilities */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.glass-panel-hover:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 12px 40px 0 rgba(168, 85, 247, 0.15);
+    transform: translateY(-4px);
+}
+
+/* Utilities for Animations */
+.animation-delay-100 { animation-delay: 100ms; }
+.animation-delay-200 { animation-delay: 200ms; }
+.animation-delay-300 { animation-delay: 300ms; }
+.animation-delay-1000 { animation-delay: 1000ms; }
+.animation-delay-2000 { animation-delay: 2000ms; }
+.animation-delay-3000 { animation-delay: 3000ms; }
+.animation-delay-4000 { animation-delay: 4000ms; }
+
+/* Custom Keyframes */
+@keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-blob {
+    animation: blob 8s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(1deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #a855f7, #ec4899, #06b6d4, #a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 300% auto;
+    animation: gradient-shift 4s ease infinite;
+}
+
+/* Reveal Animations */
+.reveal-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-up.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-left.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-scale {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-scale.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Specific component styles */
+.nav-link {
+    position: relative;
+    color: #94a3b8; /* slate-400 */
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+.nav-link:hover {
+    color: white;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+.nav-link.active {
+    color: white;
+    text-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+}
+
+/* Magic Glowing Button */
+.magic-button {
+    position: relative;
+    background: #000;
+    z-index: 1;
+}
+.magic-button::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    background: linear-gradient(135deg, #a855f7, #ec4899, #06b6d4);
+    filter: blur(8px);
+    opacity: 0.6;
+    border-radius: inherit;
+    transition: opacity 0.3s ease, filter 0.3s ease;
+}
+.magic-button:hover::before {
+    opacity: 1;
+    filter: blur(12px);
+}
+.magic-button::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    background: #020617;
+    border-radius: inherit;
+    transition: background 0.3s ease;
+}
+.magic-button:hover::after {
+    background: transparent;
+}
+
+/* Form Styles */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active{
+    -webkit-box-shadow: 0 0 0 40px #020617 inset !important;
+    -webkit-text-fill-color: white !important;
+}
+
+/* Custom Cursor */
+.custom-cursor {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--secondary);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s, margin-left 0.15s, margin-top 0.15s;
+    box-shadow: 0 0 10px rgba(236, 72, 153, 0.4);
+}
+.custom-cursor-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--primary);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 8px rgba(168, 85, 247, 0.8);
+}
+.custom-cursor.hover {
+    width: 48px;
+    height: 48px;
+    background-color: rgba(236, 72, 153, 0.1);
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+}
+
+@media (min-width: 1024px) {
+    body, a, button, input, textarea {
+        cursor: none !important;
+    }
+}
+
+/* Light Mode Overrides */
+html.light-mode body { background-color: var(--light) !important; color: var(--dark) !important; }
+html.light-mode .bg-darker { background-color: #f1f5f9 !important; }
+html.light-mode .bg-dark { background-color: #ffffff !important; }
+html.light-mode .text-white { color: var(--dark) !important; }
+html.light-mode .text-slate-300, html.light-mode .text-slate-400 { color: #334155 !important; }
+html.light-mode .border-white\/5, html.light-mode .border-white\/10, html.light-mode .border-white\/20, html.light-mode .border-white\/30 { border-color: rgba(0,0,0,0.1) !important; }
+html.light-mode .glass-panel { background: rgba(255, 255, 255, 0.7) !important; box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05) !important; }
+html.light-mode .glass-panel-hover:hover { background: rgba(255, 255, 255, 0.95) !important; border-color: rgba(0,0,0,0.15) !important; }
+html.light-mode .bg-slate-950\/80 { background-color: rgba(255,255,255,0.85) !important; }
+html.light-mode .bg-black { background-color: var(--light) !important; }
+html.light-mode .bg-black\/20 { background-color: rgba(0,0,0,0.02) !important; }
+html.light-mode .bg-black\/30 { background-color: rgba(0,0,0,0.03) !important; }
+html.light-mode .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1) !important; }
+html.light-mode .magic-button::after { background: var(--light) !important; }
+html.light-mode input, html.light-mode textarea {
+    background-color: rgba(0,0,0,0.03) !important; color: var(--dark) !important; border-color: rgba(0,0,0,0.1) !important;
+}
+html.light-mode input:-webkit-autofill, html.light-mode input:-webkit-autofill:hover, html.light-mode input:-webkit-autofill:focus, html.light-mode input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 40px var(--light) inset !important;
+    -webkit-text-fill-color: var(--dark) !important;
+}
+html.light-mode .nav-link { color: #475569 !important; }
+html.light-mode .nav-link:hover, html.light-mode .nav-link.active { color: var(--dark) !important; text-shadow: none !important; }
+html.light-mode #mobile-menu { background: rgba(255,255,255,0.95) !important; border: 1px solid rgba(0,0,0,0.1) !important; box-shadow: 0 10px 40px rgba(0,0,0,0.1) !important; }
+html.light-mode .text-slate-500 { color: #64748b !important; }
